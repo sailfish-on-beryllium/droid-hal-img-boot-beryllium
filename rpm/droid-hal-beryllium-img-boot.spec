@@ -1,14 +1,14 @@
 # LVM-capable boot/recovery images. Pattern:
-# HADK factory.md:237-300 on hadk.sailfishos.org ("Package an
+# HADK factory.md on hadk.sailfishos.org ("Package an
 # LVM-enabled bootloader"); the include and initrd come from mer-hybris/
-# hybris-initrd (submodule `initrd`, pinned by INITRD_PIN in hybris/pins.env).
+# hybris-initrd (submodule `initrd`).
 %define device beryllium
 
 # mkbootimg values are those of the Android-built hybris-boot.img header
-# (unpack_bootimg, 2026-12-21): base 0, kernel_offset 0x8000, ramdisk_offset
+# (unpack_bootimg): base 0, kernel_offset 0x8000, ramdisk_offset
 # 0x01000000, second_offset 0xf00000, tags_offset 0x100, page size 4096,
 # header v0, os_version 10.0.0, patch level 2021-02. The kernel is
-# Image.gz-dtb (BoardConfigCommon.mk:35), so no --dt. The cmdline is the
+# Image.gz-dtb (BoardConfigCommon.mk), so no --dt. The cmdline is the
 # Android one without video=vfb:... (the virtual fb0 breaks yamui/mce).
 # jolla.test_mode and hybris_data are NOT part of it: the LVM initrd mounts the
 # root itself.
@@ -19,9 +19,9 @@
 %define root_part_label userdata
 %define factory_part_label system
 
-# panel0-backlight is the node mce uses on this device (logs/20261216T154101Z-
-# sdboot11/journal.txt). 500 is a guess, unverified: the maximum is not
-# recorded, so check max_brightness on the device before relying on it.
+# panel0-backlight is the node mce uses on this device. 500 is a guess,
+# unverified: the maximum is not recorded, so check max_brightness on the
+# device before relying on it.
 %define display_brightness_path /sys/class/backlight/panel0-backlight/brightness
 %define display_brightness 500
 
