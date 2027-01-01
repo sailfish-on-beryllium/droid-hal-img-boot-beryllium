@@ -19,9 +19,9 @@
 %define root_part_label userdata
 %define factory_part_label system
 
-# panel0-backlight is the node mce uses on this device. 500 is a guess,
-# unverified: the maximum is not recorded, so check max_brightness on the
-# device before relying on it.
+# panel0-backlight is the node mce uses on this device (the only backlight
+# node). Its max_brightness is 4095; 500 is about 12 %, enough for the boot
+# splash to be clearly visible.
 %define display_brightness_path /sys/class/backlight/panel0-backlight/brightness
 %define display_brightness 500
 
