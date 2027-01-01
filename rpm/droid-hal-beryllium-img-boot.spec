@@ -27,4 +27,11 @@
 
 %define battery_capacity_file /sys/class/power_supply/battery/capacity
 
+# Size of the root LV in MB; the initrd grows root to it on first boot (and
+# factory-reset-lvm uses it), home gets the rest. The default of 2500 leaves
+# too little room for an OS upgrade: a 5.1.0.11 -> 5.2.0.23 upgrade stopped
+# with "needs 27MB more space on the / filesystem" on a 2.3G root. 5000 as in
+# Jolla's droid-hal-pdx213-img-boot.spec (Xperia 10 III).
+%define lvm_root_size 5000
+
 %include initrd/droid-hal-device-img-boot.inc
